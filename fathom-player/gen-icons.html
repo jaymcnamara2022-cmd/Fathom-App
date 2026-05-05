@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<body>
+<canvas id="c192" width="192" height="192"></canvas>
+<canvas id="c512" width="512" height="512"></canvas>
+<script>
+function drawIcon(canvas) {
+  const s = canvas.width;
+  const ctx = canvas.getContext('2d');
+  const r = s * 0.22;
+
+  // Background
+  const grad = ctx.createLinearGradient(0, 0, s, s);
+  grad.addColorStop(0, '#4f46e5');
+  grad.addColorStop(1, '#7c3aed');
+  ctx.beginPath();
+  ctx.moveTo(r, 0); ctx.lineTo(s-r, 0);
+  ctx.quadraticCurveTo(s, 0, s, r);
+  ctx.lineTo(s, s-r);
+  ctx.quadraticCurveTo(s, s, s-r, s);
+  ctx.lineTo(r, s);
+  ctx.quadraticCurveTo(0, s, 0, s-r);
+  ctx.lineTo(0, r);
+  ctx.quadraticCurveTo(0, 0, r, 0);
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // Play triangle
+  ctx.beginPath();
+  ctx.moveTo(s*0.35, s*0.22);
+  ctx.lineTo(s*0.78, s*0.50);
+  ctx.lineTo(s*0.35, s*0.78);
+  ctx.closePath();
+  ctx.fillStyle = 'white';
+  ctx.fill();
+
+  // Small waveform bars
+  const barW = s * 0.04;
+  const barX = s * 0.14;
+  const barY = s * 0.42;
+  [0.18, 0.30, 0.42].forEach((h, i) => {
+    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    ctx.beginPath();
+    ctx.roundRect(barX, barY - (s*h)/2, barW, s*h, barW/2);
+    ctx.fill();
+  });
+}
+
+['c192','c512'].forEach(id => {
+  const canvas = document.getElementById(id);
+  drawIcon(canvas);
+  const link = document.createElement('a');
+  link.download = `icon-${canvas.width}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.textContent = `Download icon-${canvas.width}.png`;
+  link.style.display = 'block';
+  link.style.margin = '8px';
+  document.body.appendChild(link);
+});
+</script>
+</body>
+</html>
